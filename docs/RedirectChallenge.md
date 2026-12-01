@@ -9,6 +9,7 @@
 | **response_errors** | **Hash&lt;String, Array&lt;ErrorDetail&gt;&gt;** |  | [optional] |
 | **to** | **String** |  |  |
 | **final_redirect** | **Boolean** |  | [optional][default to false] |
+| **continuous_login_hold** | **Boolean** |  | [optional] |
 
 ## Example
 
@@ -20,7 +21,8 @@ instance = Authentik::Api::RedirectChallenge.new(
   component: null,
   response_errors: null,
   to: null,
-  final_redirect: null
+  final_redirect: null,
+  continuous_login_hold: null
 )
 ```
 
