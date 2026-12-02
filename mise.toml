@@ -1,6 +1,7 @@
 [tools]
 "github:kjanat/actionlint" = "latest"
 ruby = "3.3"
+zizmor = "latest"
 
 [tasks.ci]
 description = "Run all CI tasks"
