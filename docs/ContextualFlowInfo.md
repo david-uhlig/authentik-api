@@ -10,6 +10,7 @@
 | **cancel_url** | **String** |  |  |
 | **layout** | [**ContextualFlowInfoLayoutEnum**](ContextualFlowInfoLayoutEnum.md) |  |  |
 | **messages** | [**Array&lt;FlowMessage&gt;**](FlowMessage.md) |  | [optional] |
+| **continuous_login_hold** | **Boolean** |  | [optional] |
 
 ## Example
 
@@ -22,7 +23,8 @@ instance = Authentik::Api::ContextualFlowInfo.new(
   background_themed_urls: null,
   cancel_url: null,
   layout: null,
-  messages: null
+  messages: null,
+  continuous_login_hold: null
 )
 ```
 

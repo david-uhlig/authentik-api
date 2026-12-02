@@ -20,6 +20,8 @@ module Authentik::Api
 
     attr_accessor :final_redirect
 
+    attr_accessor :continuous_login_hold
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -27,7 +29,8 @@ module Authentik::Api
         :'component' => :'component',
         :'response_errors' => :'response_errors',
         :'to' => :'to',
-        :'final_redirect' => :'final_redirect'
+        :'final_redirect' => :'final_redirect',
+        :'continuous_login_hold' => :'continuous_login_hold'
       }
     end
 
@@ -48,7 +51,8 @@ module Authentik::Api
         :'component' => :'String',
         :'response_errors' => :'Hash<String, Array<ErrorDetail>>',
         :'to' => :'String',
-        :'final_redirect' => :'Boolean'
+        :'final_redirect' => :'Boolean',
+        :'continuous_login_hold' => :'Boolean'
       }
     end
 
@@ -111,6 +115,10 @@ module Authentik::Api
       else
         self.final_redirect = false
       end
+
+      if attributes.key?(:'continuous_login_hold')
+        self.continuous_login_hold = attributes[:'continuous_login_hold']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -152,7 +160,8 @@ module Authentik::Api
           component == o.component &&
           response_errors == o.response_errors &&
           to == o.to &&
-          final_redirect == o.final_redirect
+          final_redirect == o.final_redirect &&
+          continuous_login_hold == o.continuous_login_hold
     end
 
     # @see the `==` method
@@ -164,7 +173,7 @@ module Authentik::Api
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [flow_info, component, response_errors, to, final_redirect].hash
+      [flow_info, component, response_errors, to, final_redirect, continuous_login_hold].hash
     end
 
     # Builds the object from hash
