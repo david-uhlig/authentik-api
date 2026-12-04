@@ -22,6 +22,8 @@ module Authentik::Api
 
     attr_accessor :messages
 
+    attr_accessor :continuous_login_hold
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -52,7 +54,8 @@ module Authentik::Api
         :'background_themed_urls' => :'background_themed_urls',
         :'cancel_url' => :'cancel_url',
         :'layout' => :'layout',
-        :'messages' => :'messages'
+        :'messages' => :'messages',
+        :'continuous_login_hold' => :'continuous_login_hold'
       }
     end
 
@@ -74,7 +77,8 @@ module Authentik::Api
         :'background_themed_urls' => :'ThemedUrls',
         :'cancel_url' => :'String',
         :'layout' => :'ContextualFlowInfoLayoutEnum',
-        :'messages' => :'Array<FlowMessage>'
+        :'messages' => :'Array<FlowMessage>',
+        :'continuous_login_hold' => :'Boolean'
       }
     end
 
@@ -140,6 +144,10 @@ module Authentik::Api
           self.messages = value
         end
       end
+
+      if attributes.key?(:'continuous_login_hold')
+        self.continuous_login_hold = attributes[:'continuous_login_hold']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -197,7 +205,8 @@ module Authentik::Api
           background_themed_urls == o.background_themed_urls &&
           cancel_url == o.cancel_url &&
           layout == o.layout &&
-          messages == o.messages
+          messages == o.messages &&
+          continuous_login_hold == o.continuous_login_hold
     end
 
     # @see the `==` method
@@ -209,7 +218,7 @@ module Authentik::Api
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [title, background, background_themed_urls, cancel_url, layout, messages].hash
+      [title, background, background_themed_urls, cancel_url, layout, messages, continuous_login_hold].hash
     end
 
     # Builds the object from hash
