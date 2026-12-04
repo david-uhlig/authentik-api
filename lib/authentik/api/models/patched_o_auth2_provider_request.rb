@@ -44,6 +44,12 @@ module Authentik::Api
     # When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).
     attr_accessor :refresh_token_threshold
 
+    # When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.
+    attr_accessor :refresh_token_revoke_family_on_reuse
+
+    # Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).
+    attr_accessor :refresh_token_reuse_grace_period
+
     # Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.
     attr_accessor :include_claims_in_id_token
 
@@ -108,6 +114,8 @@ module Authentik::Api
         :'access_token_validity' => :'access_token_validity',
         :'refresh_token_validity' => :'refresh_token_validity',
         :'refresh_token_threshold' => :'refresh_token_threshold',
+        :'refresh_token_revoke_family_on_reuse' => :'refresh_token_revoke_family_on_reuse',
+        :'refresh_token_reuse_grace_period' => :'refresh_token_reuse_grace_period',
         :'include_claims_in_id_token' => :'include_claims_in_id_token',
         :'signing_key' => :'signing_key',
         :'encryption_key' => :'encryption_key',
@@ -147,6 +155,8 @@ module Authentik::Api
         :'access_token_validity' => :'String',
         :'refresh_token_validity' => :'String',
         :'refresh_token_threshold' => :'String',
+        :'refresh_token_revoke_family_on_reuse' => :'Boolean',
+        :'refresh_token_reuse_grace_period' => :'String',
         :'include_claims_in_id_token' => :'Boolean',
         :'signing_key' => :'String',
         :'encryption_key' => :'String',
@@ -251,6 +261,14 @@ module Authentik::Api
         self.refresh_token_threshold = attributes[:'refresh_token_threshold']
       end
 
+      if attributes.key?(:'refresh_token_revoke_family_on_reuse')
+        self.refresh_token_revoke_family_on_reuse = attributes[:'refresh_token_revoke_family_on_reuse']
+      end
+
+      if attributes.key?(:'refresh_token_reuse_grace_period')
+        self.refresh_token_reuse_grace_period = attributes[:'refresh_token_reuse_grace_period']
+      end
+
       if attributes.key?(:'include_claims_in_id_token')
         self.include_claims_in_id_token = attributes[:'include_claims_in_id_token']
       end
@@ -335,6 +353,10 @@ module Authentik::Api
         invalid_properties.push('invalid value for "refresh_token_threshold", the character length must be greater than or equal to 1.')
       end
 
+      if !@refresh_token_reuse_grace_period.nil? && @refresh_token_reuse_grace_period.to_s.length < 1
+        invalid_properties.push('invalid value for "refresh_token_reuse_grace_period", the character length must be greater than or equal to 1.')
+      end
+
       invalid_properties
     end
 
@@ -350,6 +372,7 @@ module Authentik::Api
       return false if !@access_token_validity.nil? && @access_token_validity.to_s.length < 1
       return false if !@refresh_token_validity.nil? && @refresh_token_validity.to_s.length < 1
       return false if !@refresh_token_threshold.nil? && @refresh_token_threshold.to_s.length < 1
+      return false if !@refresh_token_reuse_grace_period.nil? && @refresh_token_reuse_grace_period.to_s.length < 1
       true
     end
 
@@ -455,6 +478,20 @@ module Authentik::Api
       @refresh_token_threshold = refresh_token_threshold
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] refresh_token_reuse_grace_period Value to be assigned
+    def refresh_token_reuse_grace_period=(refresh_token_reuse_grace_period)
+      if refresh_token_reuse_grace_period.nil?
+        fail ArgumentError, 'refresh_token_reuse_grace_period cannot be nil'
+      end
+
+      if refresh_token_reuse_grace_period.to_s.length < 1
+        fail ArgumentError, 'invalid value for "refresh_token_reuse_grace_period", the character length must be greater than or equal to 1.'
+      end
+
+      @refresh_token_reuse_grace_period = refresh_token_reuse_grace_period
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -473,6 +510,8 @@ module Authentik::Api
           access_token_validity == o.access_token_validity &&
           refresh_token_validity == o.refresh_token_validity &&
           refresh_token_threshold == o.refresh_token_threshold &&
+          refresh_token_revoke_family_on_reuse == o.refresh_token_revoke_family_on_reuse &&
+          refresh_token_reuse_grace_period == o.refresh_token_reuse_grace_period &&
           include_claims_in_id_token == o.include_claims_in_id_token &&
           signing_key == o.signing_key &&
           encryption_key == o.encryption_key &&
@@ -494,7 +533,7 @@ module Authentik::Api
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, authentication_flow, authorization_flow, invalidation_flow, property_mappings, client_type, grant_types, client_id, client_secret, access_code_validity, access_token_validity, refresh_token_validity, refresh_token_threshold, include_claims_in_id_token, signing_key, encryption_key, redirect_uris, logout_uri, logout_method, sub_mode, issuer_mode, jwt_federation_sources, jwt_federation_providers].hash
+      [name, authentication_flow, authorization_flow, invalidation_flow, property_mappings, client_type, grant_types, client_id, client_secret, access_code_validity, access_token_validity, refresh_token_validity, refresh_token_threshold, refresh_token_revoke_family_on_reuse, refresh_token_reuse_grace_period, include_claims_in_id_token, signing_key, encryption_key, redirect_uris, logout_uri, logout_method, sub_mode, issuer_mode, jwt_federation_sources, jwt_federation_providers].hash
     end
 
     # Builds the object from hash

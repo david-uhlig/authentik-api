@@ -153,6 +153,18 @@ describe Authentik::Api::OAuth2Provider do
     end
   end
 
+  describe 'test attribute "refresh_token_revoke_family_on_reuse"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "refresh_token_reuse_grace_period"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "include_claims_in_id_token"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

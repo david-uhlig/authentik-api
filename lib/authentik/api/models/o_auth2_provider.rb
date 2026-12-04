@@ -70,6 +70,12 @@ module Authentik::Api
     # When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).
     attr_accessor :refresh_token_threshold
 
+    # When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.
+    attr_accessor :refresh_token_revoke_family_on_reuse
+
+    # Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).
+    attr_accessor :refresh_token_reuse_grace_period
+
     # Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.
     attr_accessor :include_claims_in_id_token
 
@@ -143,6 +149,8 @@ module Authentik::Api
         :'access_token_validity' => :'access_token_validity',
         :'refresh_token_validity' => :'refresh_token_validity',
         :'refresh_token_threshold' => :'refresh_token_threshold',
+        :'refresh_token_revoke_family_on_reuse' => :'refresh_token_revoke_family_on_reuse',
+        :'refresh_token_reuse_grace_period' => :'refresh_token_reuse_grace_period',
         :'include_claims_in_id_token' => :'include_claims_in_id_token',
         :'signing_key' => :'signing_key',
         :'encryption_key' => :'encryption_key',
@@ -191,6 +199,8 @@ module Authentik::Api
         :'access_token_validity' => :'String',
         :'refresh_token_validity' => :'String',
         :'refresh_token_threshold' => :'String',
+        :'refresh_token_revoke_family_on_reuse' => :'Boolean',
+        :'refresh_token_reuse_grace_period' => :'String',
         :'include_claims_in_id_token' => :'Boolean',
         :'signing_key' => :'String',
         :'encryption_key' => :'String',
@@ -357,6 +367,14 @@ module Authentik::Api
 
       if attributes.key?(:'refresh_token_threshold')
         self.refresh_token_threshold = attributes[:'refresh_token_threshold']
+      end
+
+      if attributes.key?(:'refresh_token_revoke_family_on_reuse')
+        self.refresh_token_revoke_family_on_reuse = attributes[:'refresh_token_revoke_family_on_reuse']
+      end
+
+      if attributes.key?(:'refresh_token_reuse_grace_period')
+        self.refresh_token_reuse_grace_period = attributes[:'refresh_token_reuse_grace_period']
       end
 
       if attributes.key?(:'include_claims_in_id_token')
@@ -623,6 +641,8 @@ module Authentik::Api
           access_token_validity == o.access_token_validity &&
           refresh_token_validity == o.refresh_token_validity &&
           refresh_token_threshold == o.refresh_token_threshold &&
+          refresh_token_revoke_family_on_reuse == o.refresh_token_revoke_family_on_reuse &&
+          refresh_token_reuse_grace_period == o.refresh_token_reuse_grace_period &&
           include_claims_in_id_token == o.include_claims_in_id_token &&
           signing_key == o.signing_key &&
           encryption_key == o.encryption_key &&
@@ -644,7 +664,7 @@ module Authentik::Api
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [pk, name, authentication_flow, authorization_flow, invalidation_flow, property_mappings, component, assigned_application_slug, assigned_application_name, assigned_backchannel_application_slug, assigned_backchannel_application_name, verbose_name, verbose_name_plural, meta_model_name, client_type, grant_types, client_id, client_secret, access_code_validity, access_token_validity, refresh_token_validity, refresh_token_threshold, include_claims_in_id_token, signing_key, encryption_key, redirect_uris, logout_uri, logout_method, sub_mode, issuer_mode, jwt_federation_sources, jwt_federation_providers].hash
+      [pk, name, authentication_flow, authorization_flow, invalidation_flow, property_mappings, component, assigned_application_slug, assigned_application_name, assigned_backchannel_application_slug, assigned_backchannel_application_name, verbose_name, verbose_name_plural, meta_model_name, client_type, grant_types, client_id, client_secret, access_code_validity, access_token_validity, refresh_token_validity, refresh_token_threshold, refresh_token_revoke_family_on_reuse, refresh_token_reuse_grace_period, include_claims_in_id_token, signing_key, encryption_key, redirect_uris, logout_uri, logout_method, sub_mode, issuer_mode, jwt_federation_sources, jwt_federation_providers].hash
     end
 
     # Builds the object from hash
