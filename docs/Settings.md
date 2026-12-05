@@ -9,7 +9,7 @@
 | **default_user_change_name** | **Boolean** | Enable the ability for users to change their name. | [optional] |
 | **default_user_change_email** | **Boolean** | Enable the ability for users to change their email address. | [optional] |
 | **default_user_change_username** | **Boolean** | Enable the ability for users to change their username. | [optional] |
-| **event_retention** | **String** | Events will be deleted after this duration.(Format: weeks&#x3D;3;days&#x3D;2;hours&#x3D;3,seconds&#x3D;2). | [optional] |
+| **event_retention** | **String** | Events will be deleted after this duration.(Format: weeks&#x3D;3;days&#x3D;2;hours&#x3D;3;seconds&#x3D;2). | [optional] |
 | **reputation_lower_limit** | **Integer** | Reputation cannot decrease lower than this value. Zero or negative. | [optional] |
 | **reputation_upper_limit** | **Integer** | Reputation cannot increase higher than this value. Zero or positive. | [optional] |
 | **footer_links** | **Object** |  | [optional] |

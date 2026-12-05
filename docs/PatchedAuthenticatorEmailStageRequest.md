@@ -17,7 +17,7 @@
 | **timeout** | **Integer** |  | [optional] |
 | **from_address** | **String** |  | [optional] |
 | **subject** | **String** |  | [optional] |
-| **token_expiry** | **String** | Time the token sent is valid (Format: hours&#x3D;3,minutes&#x3D;17,seconds&#x3D;300). | [optional] |
+| **token_expiry** | **String** | Time the token sent is valid (Format: hours&#x3D;3;minutes&#x3D;17;seconds&#x3D;300). | [optional] |
 | **template** | **String** |  | [optional] |
 
 ## Example

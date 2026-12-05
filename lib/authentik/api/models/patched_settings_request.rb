@@ -25,7 +25,7 @@ module Authentik::Api
     # Enable the ability for users to change their username.
     attr_accessor :default_user_change_username
 
-    # Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).
+    # Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).
     attr_accessor :event_retention
 
     # Reputation cannot decrease lower than this value. Zero or negative.
