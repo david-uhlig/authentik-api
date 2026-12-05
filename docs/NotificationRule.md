@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **pk** | **String** |  | [readonly] |
 | **name** | **String** |  |  |
-| **transports** | **Array&lt;String&gt;** | Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI. | [optional] |
+| **transports** | **Array&lt;String&gt;** | Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created. | [optional] |
 | **severity** | [**SeverityEnum**](SeverityEnum.md) | Controls which severity level the created notifications will have. | [optional] |
 | **destination_group** | **String** | Define which group of users this notification should be sent and shown to. If left empty, Notification won&#39;t ben sent. | [optional] |
 | **destination_group_obj** | [**Group**](Group.md) |  | [readonly] |

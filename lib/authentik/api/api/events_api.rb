@@ -513,7 +513,7 @@ module Authentik::Api
     end
 
     # Get event stats for specified filters and count steps
-    # @param count_steps [Array<String>] Timedelta, format of &#39;weeks&#x3D;3;days&#x3D;2;hours&#x3D;3,seconds&#x3D;2&#39;
+    # @param count_steps [Array<String>] Timedelta, format of &#39;weeks&#x3D;3;days&#x3D;2;hours&#x3D;3;seconds&#x3D;2&#39;
     # @param [Hash] opts the optional parameters
     # @option opts [String] :action 
     # @option opts [Array<EventActions>] :actions 
@@ -534,7 +534,7 @@ module Authentik::Api
     end
 
     # Get event stats for specified filters and count steps
-    # @param count_steps [Array<String>] Timedelta, format of &#39;weeks&#x3D;3;days&#x3D;2;hours&#x3D;3,seconds&#x3D;2&#39;
+    # @param count_steps [Array<String>] Timedelta, format of &#39;weeks&#x3D;3;days&#x3D;2;hours&#x3D;3;seconds&#x3D;2&#39;
     # @param [Hash] opts the optional parameters
     # @option opts [String] :action 
     # @option opts [Array<EventActions>] :actions 

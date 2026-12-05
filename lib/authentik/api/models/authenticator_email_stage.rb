@@ -52,7 +52,7 @@ module Authentik::Api
 
     attr_accessor :subject
 
-    # Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).
+    # Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).
     attr_accessor :token_expiry
 
     attr_accessor :template

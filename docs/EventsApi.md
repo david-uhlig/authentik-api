@@ -594,7 +594,7 @@ Authentik::Api.configure do |config|
 end
 
 api_instance = Authentik::Api::EventsApi.new
-count_steps = ['inner_example'] # Array<String> | Timedelta, format of 'weeks=3;days=2;hours=3,seconds=2'
+count_steps = ['inner_example'] # Array<String> | Timedelta, format of 'weeks=3;days=2;hours=3;seconds=2'
 opts = {
   action: 'action_example', # String | 
   actions: [Authentik::Api::EventActions::LOGIN], # Array<EventActions> | 
@@ -641,7 +641,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **count_steps** | [**Array&lt;String&gt;**](String.md) | Timedelta, format of &#39;weeks&#x3D;3;days&#x3D;2;hours&#x3D;3,seconds&#x3D;2&#39; |  |
+| **count_steps** | [**Array&lt;String&gt;**](String.md) | Timedelta, format of &#39;weeks&#x3D;3;days&#x3D;2;hours&#x3D;3;seconds&#x3D;2&#39; |  |
 | **action** | **String** |  | [optional] |
 | **actions** | [**Array&lt;EventActions&gt;**](EventActions.md) |  | [optional] |
 | **brand_name** | **String** | Brand name | [optional] |

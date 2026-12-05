@@ -19,7 +19,7 @@
 | **use_ssl** | **Boolean** |  | [optional] |
 | **timeout** | **Integer** |  | [optional] |
 | **from_address** | **String** |  | [optional] |
-| **token_expiry** | **String** | Time the token sent is valid (Format: hours&#x3D;3,minutes&#x3D;17,seconds&#x3D;300). | [optional] |
+| **token_expiry** | **String** | Time the token sent is valid (Format: hours&#x3D;3;minutes&#x3D;17;seconds&#x3D;300). | [optional] |
 | **subject** | **String** |  | [optional] |
 | **template** | **String** |  | [optional] |
 | **activate_user_on_success** | **Boolean** | Activate users upon completion of stage. | [optional] |

@@ -129,7 +129,7 @@ describe 'EventsApi' do
 
   # unit tests for events_events_stats_retrieve
   # Get event stats for specified filters and count steps
-  # @param count_steps Timedelta, format of &#39;weeks&#x3D;3;days&#x3D;2;hours&#x3D;3,seconds&#x3D;2&#39;
+  # @param count_steps Timedelta, format of &#39;weeks&#x3D;3;days&#x3D;2;hours&#x3D;3;seconds&#x3D;2&#39;
   # @param [Hash] opts the optional parameters
   # @option opts [String] :action 
   # @option opts [Array<EventActions>] :actions 
