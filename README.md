@@ -28,12 +28,12 @@ Then execute `bundle install`. Alternatively, you can use `bundle add "authentik
 If you need compatibility with a specific authentik version, choose one of the following examples:
 
 ```ruby
-# The latest `2026.2.x` series release, excluding release candidates.
-gem "authentik-api", "~> 2026.2.0"
+# The latest `2026.11.x` series release, excluding release candidates.
+gem "authentik-api", "~> 2026.11.0"
 # An exact patch version tracking your authentik instance.
-gem "authentik-api", "2026.2.1"
+gem "authentik-api", "2026.11.0"
 # To test out a release candidate, you have to specify the exact version.
-gem "authentik-api", "2026.5.0.rc1"
+gem "authentik-api", "2026.11.0.rc3"
 # If you want to incorporate the latest (unreleased) changes, you can add this 
 # repo's GitHub source. It tracks authentik's main branch. Updates daily, but 
 # only when authentik's OpenAPI schema changes.
@@ -46,11 +46,15 @@ Please see the auto-generated [API Readme]. Consider using the [authentik-client
 
 ## Versioning
 
-This library's versioning tracks authentik's versioning scheme of `<YYYY>.<M>.<PATCH>[.<PRERELEASE>]`. authentik `2026.2.0` is released as `2026.2.0`, the release candidate `2026.2.0-rc1` as `2026.2.0.rc1`.
+This library's versioning tracks authentik's versioning scheme of `<YYYY>.<M>.<PATCH>[.<PRERELEASE>]`. authentik `2026.11.0` is released as `2026.11.0`, the release candidate `2026.11.0-rc1` as `2026.11.0.rc1`.
 
-Under the rare circumstance that the library itself needs an update between two authentik releases, we append a revision number: `2026.2.0.1`, `2026.2.0.2`, and so on. For a release candidate, the revision comes after the prerelease component, e.g. `2026.2.0.rc1.1`. RubyGems sorts a revision after the version it revises and before the next authentik release, so `~> 2026.2.0` picks up revisions, too.
+Under the rare circumstance that the library itself needs an update between two authentik releases, we append a revision number: `2026.11.0.1`, `2026.11.0.2`, and so on. For a release candidate, the revision comes after the prerelease component, e.g. `2026.11.0.rc1.1`. RubyGems sorts a revision after the version it revises and before the next authentik release, so `~> 2026.11.0` picks up revisions, too.
 
-The `main` branch tracks authentik's `main` branch. Each authentik minor version has a release branch (e.g. `2026.2`) that all gem releases of that minor version are published from. See [RELEASING.md](RELEASING.md) for details.
+The `main` branch tracks authentik's `main` branch. Each authentik minor version has a release branch (e.g. `2026.11`) that all gem releases of that minor version are published from. See [RELEASING.md](RELEASING.md) for details.
+
+## Supported versions
+
+Like authentik, we support the two most recently released version families (e.g., 2026.11 and 2026.8) with bug and security fixes.
 
 ## Changelog
 
