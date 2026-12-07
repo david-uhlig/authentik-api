@@ -23,6 +23,11 @@
 # 2. Update OpenAPI client: regenerated from the new schema. Shows the API
 #    changes only.
 # Later releases of a line are regenerated with the line's own tooling.
+#
+# Once the first final release of a new minor version is published (e.g.
+# `v2027.2.0`), the `update-readme` job opens a PR into `main` that moves the
+# README's version examples and supported versions to it. See
+# `.github/scripts/readme_versions.rb`.
 name: Prepare release
 
 on:
@@ -165,6 +170,59 @@ jobs:
           title: ${{ matrix.title }}
           body: ${{ matrix.body }}
           labels: release
+          reviewers: david-uhlig
+          delete-branch: true
+          committer: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+
+  # Independent of the release PRs: reads the published gem tags only, so it
+  # picks up a new family on the run that follows its first final release.
+  update-readme:
+    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !inputs.dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: ruby
+
+      - name: Update version examples
+        id: readme
+        run: .github/scripts/readme_versions.rb README.md
+
+      # Separate token so CI runs on the PR.
+      - name: Create GitHub App token
+        if: steps.readme.outputs.line
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }} # zizmor: ignore[secrets-outside-env]
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Create pull request
+        if: steps.readme.outputs.line
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          add-paths: README.md
+          commit-message: "Update README for the ${{ steps.readme.outputs.line }} release line"
+          branch: "actions/readme/${{ steps.readme.outputs.line }}"
+          base: main
+          title: "Update README for the ${{ steps.readme.outputs.line }} release line"
+          body: |
+            authentik `${{ steps.readme.outputs.line }}` has its first final release. This moves the README's version examples to `${{ steps.readme.outputs.line }}` and the supported versions to `${{ steps.readme.outputs.line }}` and `${{ steps.readme.outputs.previous }}`.
+
+            Please review the wording before merging.
           reviewers: david-uhlig
           delete-branch: true
           committer: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
