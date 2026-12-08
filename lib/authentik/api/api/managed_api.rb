@@ -4,7 +4,7 @@ Any manual changes will be lost when the OpenAPI scheme changes.
 
 =end
 
-require 'cgi'
+require 'cgi/escape'
 
 module Authentik::Api
   class ManagedApi
