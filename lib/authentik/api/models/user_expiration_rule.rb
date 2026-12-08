@@ -129,6 +129,7 @@ module Authentik::Api
     def self.openapi_nullable
       Set.new([
         :'group',
+        :'group_obj',
         :'warn_before',
       ])
     end
@@ -247,10 +248,6 @@ module Authentik::Api
         invalid_properties.push('invalid value for "name", name cannot be nil.')
       end
 
-      if @group_obj.nil?
-        invalid_properties.push('invalid value for "group_obj", group_obj cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -260,7 +257,6 @@ module Authentik::Api
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @pbm_uuid.nil?
       return false if @name.nil?
-      return false if @group_obj.nil?
       true
     end
 
@@ -282,16 +278,6 @@ module Authentik::Api
       end
 
       @name = name
-    end
-
-    # Custom attribute writer method with validation
-    # @param [Object] group_obj Value to be assigned
-    def group_obj=(group_obj)
-      if group_obj.nil?
-        fail ArgumentError, 'group_obj cannot be nil'
-      end
-
-      @group_obj = group_obj
     end
 
     # Checks equality by comparing each attribute.
