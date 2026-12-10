@@ -38,6 +38,12 @@ For example `2026.11.0-rc1`, while the latest release is `2026.8.3`:
    1. **Adopt tooling from main**: takes `main`'s tooling and regenerates the previous release (`2026.8.3`) with it. Contains tooling changes only, e.g. template fixes or a minimum Ruby version bump.
    2. **Update OpenAPI client (2026.11.0-rc1)**: regenerates the client from the new schema. Contains API changes only.
 
+### README versions
+
+The README's version examples and supported versions name the latest and the previous minor version. Once the first final release of a new minor version is published (e.g. `v2027.2.0`), **Prepare release** opens a PR into `main` that moves them forward (`2026.11` → `2027.2`, `2026.8` → `2026.11`). `.github/scripts/readme_versions.rb` decides what to change. Release candidates don't count, and the README never moves back. While the PR is open, later runs update it, and closing it without merging only lasts until the next run, so merge it or fix the README by hand.
+
+Release lines keep the README they adopted from `main` when they were created.
+
 ### Release candidates and patch releases
 
 Later releases of a line are regenerated on the release line with the line's own tooling. The PR shows the API changes since the previous release of that line. Tooling changes from `main` are not included; see [Tooling changes](#tooling-changes).
