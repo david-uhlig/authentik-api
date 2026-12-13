@@ -26,6 +26,9 @@ module Authentik::Api
 
     attr_accessor :auth_terminate_session_on_expiry
 
+    # Slugs of flows with an endpoint stage bound to this connector
+    attr_accessor :endpoint_flows
+
     attr_accessor :system_config
 
     attr_accessor :license_status
@@ -63,6 +66,7 @@ module Authentik::Api
         :'nss_uid_offset' => :'nss_uid_offset',
         :'nss_gid_offset' => :'nss_gid_offset',
         :'auth_terminate_session_on_expiry' => :'auth_terminate_session_on_expiry',
+        :'endpoint_flows' => :'endpoint_flows',
         :'system_config' => :'system_config',
         :'license_status' => :'license_status'
       }
@@ -89,6 +93,7 @@ module Authentik::Api
         :'nss_uid_offset' => :'Integer',
         :'nss_gid_offset' => :'Integer',
         :'auth_terminate_session_on_expiry' => :'Boolean',
+        :'endpoint_flows' => :'Array<String>',
         :'system_config' => :'Config',
         :'license_status' => :'LicenseStatusEnum'
       }
@@ -181,6 +186,14 @@ module Authentik::Api
         self.auth_terminate_session_on_expiry = nil
       end
 
+      if attributes.key?(:'endpoint_flows')
+        if (value = attributes[:'endpoint_flows']).is_a?(Array)
+          self.endpoint_flows = value
+        end
+      else
+        self.endpoint_flows = nil
+      end
+
       if attributes.key?(:'system_config')
         self.system_config = attributes[:'system_config']
       else
@@ -223,6 +236,10 @@ module Authentik::Api
         invalid_properties.push('invalid value for "auth_terminate_session_on_expiry", auth_terminate_session_on_expiry cannot be nil.')
       end
 
+      if @endpoint_flows.nil?
+        invalid_properties.push('invalid value for "endpoint_flows", endpoint_flows cannot be nil.')
+      end
+
       if @system_config.nil?
         invalid_properties.push('invalid value for "system_config", system_config cannot be nil.')
       end
@@ -240,6 +257,7 @@ module Authentik::Api
       return false if @nss_uid_offset.nil?
       return false if @nss_gid_offset.nil?
       return false if @auth_terminate_session_on_expiry.nil?
+      return false if @endpoint_flows.nil?
       return false if @system_config.nil?
       true
     end
@@ -305,6 +323,16 @@ module Authentik::Api
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] endpoint_flows Value to be assigned
+    def endpoint_flows=(endpoint_flows)
+      if endpoint_flows.nil?
+        fail ArgumentError, 'endpoint_flows cannot be nil'
+      end
+
+      @endpoint_flows = endpoint_flows
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] system_config Value to be assigned
     def system_config=(system_config)
       if system_config.nil?
@@ -327,6 +355,7 @@ module Authentik::Api
           nss_uid_offset == o.nss_uid_offset &&
           nss_gid_offset == o.nss_gid_offset &&
           auth_terminate_session_on_expiry == o.auth_terminate_session_on_expiry &&
+          endpoint_flows == o.endpoint_flows &&
           system_config == o.system_config &&
           license_status == o.license_status
     end
@@ -340,7 +369,7 @@ module Authentik::Api
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [device_id, refresh_interval, authorization_flow, jwks_auth, jwks_challenge, nss_uid_offset, nss_gid_offset, auth_terminate_session_on_expiry, system_config, license_status].hash
+      [device_id, refresh_interval, authorization_flow, jwks_auth, jwks_challenge, nss_uid_offset, nss_gid_offset, auth_terminate_session_on_expiry, endpoint_flows, system_config, license_status].hash
     end
 
     # Builds the object from hash
