@@ -61,6 +61,10 @@ module Authentik::Api
 
     attr_accessor :auth_oauth_url_start
 
+    attr_accessor :user_delete_action
+
+    attr_accessor :group_delete_action
+
     # Alter authentik behavior for vendor-specific SCIM implementations.
     attr_accessor :compatibility_mode
 
@@ -129,6 +133,8 @@ module Authentik::Api
         :'auth_oauth_token_expires' => :'auth_oauth_token_expires',
         :'auth_oauth_url_callback' => :'auth_oauth_url_callback',
         :'auth_oauth_url_start' => :'auth_oauth_url_start',
+        :'user_delete_action' => :'user_delete_action',
+        :'group_delete_action' => :'group_delete_action',
         :'compatibility_mode' => :'compatibility_mode',
         :'service_provider_config_cache_timeout' => :'service_provider_config_cache_timeout',
         :'exclude_users_service_account' => :'exclude_users_service_account',
@@ -173,6 +179,8 @@ module Authentik::Api
         :'auth_oauth_token_expires' => :'Time',
         :'auth_oauth_url_callback' => :'String',
         :'auth_oauth_url_start' => :'String',
+        :'user_delete_action' => :'OutgoingSyncDeleteAction',
+        :'group_delete_action' => :'OutgoingSyncDeleteAction',
         :'compatibility_mode' => :'CompatibilityModeEnum',
         :'service_provider_config_cache_timeout' => :'String',
         :'exclude_users_service_account' => :'Boolean',
@@ -333,6 +341,14 @@ module Authentik::Api
         self.auth_oauth_url_start = attributes[:'auth_oauth_url_start']
       else
         self.auth_oauth_url_start = nil
+      end
+
+      if attributes.key?(:'user_delete_action')
+        self.user_delete_action = attributes[:'user_delete_action']
+      end
+
+      if attributes.key?(:'group_delete_action')
+        self.group_delete_action = attributes[:'group_delete_action']
       end
 
       if attributes.key?(:'compatibility_mode')
@@ -543,6 +559,8 @@ module Authentik::Api
           auth_oauth_token_expires == o.auth_oauth_token_expires &&
           auth_oauth_url_callback == o.auth_oauth_url_callback &&
           auth_oauth_url_start == o.auth_oauth_url_start &&
+          user_delete_action == o.user_delete_action &&
+          group_delete_action == o.group_delete_action &&
           compatibility_mode == o.compatibility_mode &&
           service_provider_config_cache_timeout == o.service_provider_config_cache_timeout &&
           exclude_users_service_account == o.exclude_users_service_account &&
@@ -562,7 +580,7 @@ module Authentik::Api
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [pk, name, property_mappings, property_mappings_group, component, assigned_backchannel_application_slug, assigned_backchannel_application_name, verbose_name, verbose_name_plural, meta_model_name, url, verify_certificates, auth_mode, auth_basic_user, auth_oauth, auth_oauth_params, auth_oauth_token_last_updated, auth_oauth_token_expires, auth_oauth_url_callback, auth_oauth_url_start, compatibility_mode, service_provider_config_cache_timeout, exclude_users_service_account, sync_page_size, sync_page_timeout, discovery_enabled, group_filters, dry_run].hash
+      [pk, name, property_mappings, property_mappings_group, component, assigned_backchannel_application_slug, assigned_backchannel_application_name, verbose_name, verbose_name_plural, meta_model_name, url, verify_certificates, auth_mode, auth_basic_user, auth_oauth, auth_oauth_params, auth_oauth_token_last_updated, auth_oauth_token_expires, auth_oauth_url_callback, auth_oauth_url_start, user_delete_action, group_delete_action, compatibility_mode, service_provider_config_cache_timeout, exclude_users_service_account, sync_page_size, sync_page_timeout, discovery_enabled, group_filters, dry_run].hash
     end
 
     # Builds the object from hash
