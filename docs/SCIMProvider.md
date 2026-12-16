@@ -24,6 +24,8 @@
 | **auth_oauth_token_expires** | **Time** |  | [readonly] |
 | **auth_oauth_url_callback** | **String** |  | [readonly] |
 | **auth_oauth_url_start** | **String** |  | [readonly] |
+| **user_delete_action** | [**OutgoingSyncDeleteAction**](OutgoingSyncDeleteAction.md) |  | [optional] |
+| **group_delete_action** | [**OutgoingSyncDeleteAction**](OutgoingSyncDeleteAction.md) |  | [optional] |
 | **compatibility_mode** | [**CompatibilityModeEnum**](CompatibilityModeEnum.md) | Alter authentik behavior for vendor-specific SCIM implementations. | [optional] |
 | **service_provider_config_cache_timeout** | **String** | Cache duration for ServiceProviderConfig responses. Set minutes&#x3D;0 to disable. | [optional] |
 | **exclude_users_service_account** | **Boolean** |  | [optional] |
@@ -59,6 +61,8 @@ instance = Authentik::Api::SCIMProvider.new(
   auth_oauth_token_expires: null,
   auth_oauth_url_callback: null,
   auth_oauth_url_start: null,
+  user_delete_action: null,
+  group_delete_action: null,
   compatibility_mode: null,
   service_provider_config_cache_timeout: null,
   exclude_users_service_account: null,

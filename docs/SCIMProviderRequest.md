@@ -15,6 +15,8 @@
 | **auth_basic_password** | **String** | Password used for Basic authentication | [optional] |
 | **auth_oauth** | **String** | OAuth Source used for authentication | [optional] |
 | **auth_oauth_params** | **Hash&lt;String, Object&gt;** | Additional OAuth parameters, such as grant_type | [optional] |
+| **user_delete_action** | [**OutgoingSyncDeleteAction**](OutgoingSyncDeleteAction.md) |  | [optional] |
+| **group_delete_action** | [**OutgoingSyncDeleteAction**](OutgoingSyncDeleteAction.md) |  | [optional] |
 | **compatibility_mode** | [**CompatibilityModeEnum**](CompatibilityModeEnum.md) | Alter authentik behavior for vendor-specific SCIM implementations. | [optional] |
 | **service_provider_config_cache_timeout** | **String** | Cache duration for ServiceProviderConfig responses. Set minutes&#x3D;0 to disable. | [optional] |
 | **exclude_users_service_account** | **Boolean** |  | [optional] |
@@ -41,6 +43,8 @@ instance = Authentik::Api::SCIMProviderRequest.new(
   auth_basic_password: null,
   auth_oauth: null,
   auth_oauth_params: null,
+  user_delete_action: null,
+  group_delete_action: null,
   compatibility_mode: null,
   service_provider_config_cache_timeout: null,
   exclude_users_service_account: null,
