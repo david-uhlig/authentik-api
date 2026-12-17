@@ -8,7 +8,7 @@ require 'date'
 require 'time'
 
 module Authentik::Api
-  # SAMLSource Serializer
+  # SAMLSource Serializer.
   class SAMLSource < ApiModelBase
     attr_accessor :pk
 
@@ -72,6 +72,9 @@ module Authentik::Api
 
     # Get the resolved Issuer, falling back to the metadata URL when unset
     attr_accessor :url_issuer
+
+    # URL of the Identity Provider's metadata. When set, the source's settings are periodically updated from this metadata.
+    attr_accessor :metadata_url
 
     # URL that the initial Login request is sent to.
     attr_accessor :sso_url
@@ -159,6 +162,7 @@ module Authentik::Api
         :'pre_authentication_flow' => :'pre_authentication_flow',
         :'issuer_override' => :'issuer_override',
         :'url_issuer' => :'url_issuer',
+        :'metadata_url' => :'metadata_url',
         :'sso_url' => :'sso_url',
         :'slo_url' => :'slo_url',
         :'allow_idp_initiated' => :'allow_idp_initiated',
@@ -213,6 +217,7 @@ module Authentik::Api
         :'pre_authentication_flow' => :'String',
         :'issuer_override' => :'String',
         :'url_issuer' => :'String',
+        :'metadata_url' => :'String',
         :'sso_url' => :'String',
         :'slo_url' => :'String',
         :'allow_idp_initiated' => :'Boolean',
@@ -394,10 +399,12 @@ module Authentik::Api
         self.url_issuer = nil
       end
 
+      if attributes.key?(:'metadata_url')
+        self.metadata_url = attributes[:'metadata_url']
+      end
+
       if attributes.key?(:'sso_url')
         self.sso_url = attributes[:'sso_url']
-      else
-        self.sso_url = nil
       end
 
       if attributes.key?(:'slo_url')
@@ -503,10 +510,6 @@ module Authentik::Api
         invalid_properties.push('invalid value for "url_issuer", url_issuer cannot be nil.')
       end
 
-      if @sso_url.nil?
-        invalid_properties.push('invalid value for "sso_url", sso_url cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -525,7 +528,6 @@ module Authentik::Api
       return false if @icon_url.nil?
       return false if @pre_authentication_flow.nil?
       return false if @url_issuer.nil?
-      return false if @sso_url.nil?
       true
     end
 
@@ -634,16 +636,6 @@ module Authentik::Api
       @url_issuer = url_issuer
     end
 
-    # Custom attribute writer method with validation
-    # @param [Object] sso_url Value to be assigned
-    def sso_url=(sso_url)
-      if sso_url.nil?
-        fail ArgumentError, 'sso_url cannot be nil'
-      end
-
-      @sso_url = sso_url
-    end
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -673,6 +665,7 @@ module Authentik::Api
           pre_authentication_flow == o.pre_authentication_flow &&
           issuer_override == o.issuer_override &&
           url_issuer == o.url_issuer &&
+          metadata_url == o.metadata_url &&
           sso_url == o.sso_url &&
           slo_url == o.slo_url &&
           allow_idp_initiated == o.allow_idp_initiated &&
@@ -698,7 +691,7 @@ module Authentik::Api
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [pk, name, slug, enabled, promoted, authentication_flow, enrollment_flow, user_property_mappings, group_property_mappings, component, verbose_name, verbose_name_plural, meta_model_name, policy_engine_mode, user_matching_mode, managed, user_path_template, icon, icon_url, icon_themed_urls, group_matching_mode, pre_authentication_flow, issuer_override, url_issuer, sso_url, slo_url, allow_idp_initiated, force_authn, name_id_policy, binding_type, verification_kp, signing_kp, digest_algorithm, signature_algorithm, temporary_user_delete_after, encryption_kp, signed_assertion, signed_response].hash
+      [pk, name, slug, enabled, promoted, authentication_flow, enrollment_flow, user_property_mappings, group_property_mappings, component, verbose_name, verbose_name_plural, meta_model_name, policy_engine_mode, user_matching_mode, managed, user_path_template, icon, icon_url, icon_themed_urls, group_matching_mode, pre_authentication_flow, issuer_override, url_issuer, metadata_url, sso_url, slo_url, allow_idp_initiated, force_authn, name_id_policy, binding_type, verification_kp, signing_kp, digest_algorithm, signature_algorithm, temporary_user_delete_after, encryption_kp, signed_assertion, signed_response].hash
     end
 
     # Builds the object from hash

@@ -6096,6 +6096,7 @@ module Authentik::Api
     # @option opts [Boolean] :force_authn 
     # @option opts [String] :issuer_override 
     # @option opts [String] :managed 
+    # @option opts [String] :metadata_url 
     # @option opts [String] :name 
     # @option opts [SAMLNameIDPolicyEnum] :name_id_policy 
     # @option opts [String] :ordering Which field to use when ordering the results.
@@ -6132,6 +6133,7 @@ module Authentik::Api
     # @option opts [Boolean] :force_authn 
     # @option opts [String] :issuer_override 
     # @option opts [String] :managed 
+    # @option opts [String] :metadata_url 
     # @option opts [String] :name 
     # @option opts [SAMLNameIDPolicyEnum] :name_id_policy 
     # @option opts [String] :ordering Which field to use when ordering the results.
@@ -6170,6 +6172,7 @@ module Authentik::Api
       query_params[:'force_authn'] = opts[:'force_authn'] if !opts[:'force_authn'].nil?
       query_params[:'issuer_override'] = opts[:'issuer_override'] if !opts[:'issuer_override'].nil?
       query_params[:'managed'] = opts[:'managed'] if !opts[:'managed'].nil?
+      query_params[:'metadata_url'] = opts[:'metadata_url'] if !opts[:'metadata_url'].nil?
       query_params[:'name'] = opts[:'name'] if !opts[:'name'].nil?
       query_params[:'name_id_policy'] = opts[:'name_id_policy'] if !opts[:'name_id_policy'].nil?
       query_params[:'ordering'] = opts[:'ordering'] if !opts[:'ordering'].nil?

@@ -8,7 +8,7 @@ require 'date'
 require 'time'
 
 module Authentik::Api
-  # SAMLSource Serializer
+  # SAMLSource Serializer.
   class PatchedSAMLSourceRequest < ApiModelBase
     # Source's display Name.
     attr_accessor :name
@@ -48,6 +48,9 @@ module Authentik::Api
 
     # Also known as Entity ID. Defaults to the Metadata URL.
     attr_accessor :issuer_override
+
+    # URL of the Identity Provider's metadata. When set, the source's settings are periodically updated from this metadata.
+    attr_accessor :metadata_url
 
     # URL that the initial Login request is sent to.
     attr_accessor :sso_url
@@ -126,6 +129,7 @@ module Authentik::Api
         :'group_matching_mode' => :'group_matching_mode',
         :'pre_authentication_flow' => :'pre_authentication_flow',
         :'issuer_override' => :'issuer_override',
+        :'metadata_url' => :'metadata_url',
         :'sso_url' => :'sso_url',
         :'slo_url' => :'slo_url',
         :'allow_idp_initiated' => :'allow_idp_initiated',
@@ -171,6 +175,7 @@ module Authentik::Api
         :'group_matching_mode' => :'GroupMatchingModeEnum',
         :'pre_authentication_flow' => :'String',
         :'issuer_override' => :'String',
+        :'metadata_url' => :'String',
         :'sso_url' => :'String',
         :'slo_url' => :'String',
         :'allow_idp_initiated' => :'Boolean',
@@ -290,6 +295,10 @@ module Authentik::Api
         self.issuer_override = attributes[:'issuer_override']
       end
 
+      if attributes.key?(:'metadata_url')
+        self.metadata_url = attributes[:'metadata_url']
+      end
+
       if attributes.key?(:'sso_url')
         self.sso_url = attributes[:'sso_url']
       end
@@ -369,10 +378,6 @@ module Authentik::Api
         invalid_properties.push('invalid value for "user_path_template", the character length must be greater than or equal to 1.')
       end
 
-      if !@sso_url.nil? && @sso_url.to_s.length < 1
-        invalid_properties.push('invalid value for "sso_url", the character length must be greater than or equal to 1.')
-      end
-
       if !@temporary_user_delete_after.nil? && @temporary_user_delete_after.to_s.length < 1
         invalid_properties.push('invalid value for "temporary_user_delete_after", the character length must be greater than or equal to 1.')
       end
@@ -388,7 +393,6 @@ module Authentik::Api
       return false if !@slug.nil? && @slug.to_s.length < 1
       return false if !@slug.nil? && @slug !~ Regexp.new(/^[-a-zA-Z0-9_]+$/)
       return false if !@user_path_template.nil? && @user_path_template.to_s.length < 1
-      return false if !@sso_url.nil? && @sso_url.to_s.length < 1
       return false if !@temporary_user_delete_after.nil? && @temporary_user_delete_after.to_s.length < 1
       true
     end
@@ -441,20 +445,6 @@ module Authentik::Api
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] sso_url Value to be assigned
-    def sso_url=(sso_url)
-      if sso_url.nil?
-        fail ArgumentError, 'sso_url cannot be nil'
-      end
-
-      if sso_url.to_s.length < 1
-        fail ArgumentError, 'invalid value for "sso_url", the character length must be greater than or equal to 1.'
-      end
-
-      @sso_url = sso_url
-    end
-
-    # Custom attribute writer method with validation
     # @param [Object] temporary_user_delete_after Value to be assigned
     def temporary_user_delete_after=(temporary_user_delete_after)
       if temporary_user_delete_after.nil?
@@ -488,6 +478,7 @@ module Authentik::Api
           group_matching_mode == o.group_matching_mode &&
           pre_authentication_flow == o.pre_authentication_flow &&
           issuer_override == o.issuer_override &&
+          metadata_url == o.metadata_url &&
           sso_url == o.sso_url &&
           slo_url == o.slo_url &&
           allow_idp_initiated == o.allow_idp_initiated &&
@@ -513,7 +504,7 @@ module Authentik::Api
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, slug, enabled, promoted, authentication_flow, enrollment_flow, user_property_mappings, group_property_mappings, policy_engine_mode, user_matching_mode, user_path_template, icon, group_matching_mode, pre_authentication_flow, issuer_override, sso_url, slo_url, allow_idp_initiated, force_authn, name_id_policy, binding_type, verification_kp, signing_kp, digest_algorithm, signature_algorithm, temporary_user_delete_after, encryption_kp, signed_assertion, signed_response].hash
+      [name, slug, enabled, promoted, authentication_flow, enrollment_flow, user_property_mappings, group_property_mappings, policy_engine_mode, user_matching_mode, user_path_template, icon, group_matching_mode, pre_authentication_flow, issuer_override, metadata_url, sso_url, slo_url, allow_idp_initiated, force_authn, name_id_policy, binding_type, verification_kp, signing_kp, digest_algorithm, signature_algorithm, temporary_user_delete_after, encryption_kp, signed_assertion, signed_response].hash
     end
 
     # Builds the object from hash

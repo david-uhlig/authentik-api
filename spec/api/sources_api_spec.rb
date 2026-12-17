@@ -1172,6 +1172,7 @@ describe 'SourcesApi' do
   # @option opts [Boolean] :force_authn 
   # @option opts [String] :issuer_override 
   # @option opts [String] :managed 
+  # @option opts [String] :metadata_url 
   # @option opts [String] :name 
   # @option opts [SAMLNameIDPolicyEnum] :name_id_policy 
   # @option opts [String] :ordering Which field to use when ordering the results.
