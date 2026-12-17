@@ -6596,7 +6596,7 @@ Authentik::Api.configure do |config|
 end
 
 api_instance = Authentik::Api::SourcesApi.new
-saml_source_request = Authentik::Api::SAMLSourceRequest.new({name: 'name_example', slug: 'slug_example', pre_authentication_flow: 'pre_authentication_flow_example', sso_url: 'sso_url_example'}) # SAMLSourceRequest | 
+saml_source_request = Authentik::Api::SAMLSourceRequest.new({name: 'name_example', slug: 'slug_example', pre_authentication_flow: 'pre_authentication_flow_example'}) # SAMLSourceRequest | 
 
 begin
   
@@ -6743,6 +6743,7 @@ opts = {
   force_authn: true, # Boolean | 
   issuer_override: 'issuer_override_example', # String | 
   managed: 'managed_example', # String | 
+  metadata_url: 'metadata_url_example', # String | 
   name: 'name_example', # String | 
   name_id_policy: Authentik::Api::SAMLNameIDPolicyEnum::URN_OASIS_NAMES_TC_SAML_1_1_NAMEID_FORMAT_EMAIL_ADDRESS, # SAMLNameIDPolicyEnum | 
   ordering: 'ordering_example', # String | Which field to use when ordering the results.
@@ -6804,6 +6805,7 @@ end
 | **force_authn** | **Boolean** |  | [optional] |
 | **issuer_override** | **String** |  | [optional] |
 | **managed** | **String** |  | [optional] |
+| **metadata_url** | **String** |  | [optional] |
 | **name** | **String** |  | [optional] |
 | **name_id_policy** | [**SAMLNameIDPolicyEnum**](.md) |  | [optional] |
 | **ordering** | **String** | Which field to use when ordering the results. | [optional] |
@@ -7070,7 +7072,7 @@ end
 
 api_instance = Authentik::Api::SourcesApi.new
 slug = 'slug_example' # String | 
-saml_source_request = Authentik::Api::SAMLSourceRequest.new({name: 'name_example', slug: 'slug_example', pre_authentication_flow: 'pre_authentication_flow_example', sso_url: 'sso_url_example'}) # SAMLSourceRequest | 
+saml_source_request = Authentik::Api::SAMLSourceRequest.new({name: 'name_example', slug: 'slug_example', pre_authentication_flow: 'pre_authentication_flow_example'}) # SAMLSourceRequest | 
 
 begin
   
