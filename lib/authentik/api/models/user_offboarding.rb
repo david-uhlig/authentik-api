@@ -116,8 +116,10 @@ module Authentik::Api
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'created_by_obj',
         :'executed_at',
         :'rule',
+        :'rule_obj',
       ])
     end
 
@@ -251,16 +253,8 @@ module Authentik::Api
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
-      if @created_by_obj.nil?
-        invalid_properties.push('invalid value for "created_by_obj", created_by_obj cannot be nil.')
-      end
-
       if @created_at.nil?
         invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
-      end
-
-      if @rule_obj.nil?
-        invalid_properties.push('invalid value for "rule_obj", rule_obj cannot be nil.')
       end
 
       if @generated.nil?
@@ -279,9 +273,7 @@ module Authentik::Api
       return false if @user_obj.nil?
       return false if @scheduled_at.nil?
       return false if @status.nil?
-      return false if @created_by_obj.nil?
       return false if @created_at.nil?
-      return false if @rule_obj.nil?
       return false if @generated.nil?
       true
     end
@@ -337,16 +329,6 @@ module Authentik::Api
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] created_by_obj Value to be assigned
-    def created_by_obj=(created_by_obj)
-      if created_by_obj.nil?
-        fail ArgumentError, 'created_by_obj cannot be nil'
-      end
-
-      @created_by_obj = created_by_obj
-    end
-
-    # Custom attribute writer method with validation
     # @param [Object] created_at Value to be assigned
     def created_at=(created_at)
       if created_at.nil?
@@ -354,16 +336,6 @@ module Authentik::Api
       end
 
       @created_at = created_at
-    end
-
-    # Custom attribute writer method with validation
-    # @param [Object] rule_obj Value to be assigned
-    def rule_obj=(rule_obj)
-      if rule_obj.nil?
-        fail ArgumentError, 'rule_obj cannot be nil'
-      end
-
-      @rule_obj = rule_obj
     end
 
     # Custom attribute writer method with validation
