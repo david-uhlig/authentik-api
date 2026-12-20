@@ -12,7 +12,7 @@
 | **nss_uid_offset** | **Integer** |  |  |
 | **nss_gid_offset** | **Integer** |  |  |
 | **auth_terminate_session_on_expiry** | **Boolean** |  |  |
-| **endpoint_flows** | **Array&lt;String&gt;** | Slugs of flows with an endpoint stage bound to this connector | [readonly] |
+| **endpoint_flows** | **Array&lt;String&gt;** | Slugs of flows with an endpoint stage bound to this connector | [optional] |
 | **system_config** | [**Config**](Config.md) |  | [readonly] |
 | **license_status** | [**LicenseStatusEnum**](LicenseStatusEnum.md) |  | [readonly] |
 
