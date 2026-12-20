@@ -190,8 +190,6 @@ module Authentik::Api
         if (value = attributes[:'endpoint_flows']).is_a?(Array)
           self.endpoint_flows = value
         end
-      else
-        self.endpoint_flows = nil
       end
 
       if attributes.key?(:'system_config')
@@ -236,10 +234,6 @@ module Authentik::Api
         invalid_properties.push('invalid value for "auth_terminate_session_on_expiry", auth_terminate_session_on_expiry cannot be nil.')
       end
 
-      if @endpoint_flows.nil?
-        invalid_properties.push('invalid value for "endpoint_flows", endpoint_flows cannot be nil.')
-      end
-
       if @system_config.nil?
         invalid_properties.push('invalid value for "system_config", system_config cannot be nil.')
       end
@@ -257,7 +251,6 @@ module Authentik::Api
       return false if @nss_uid_offset.nil?
       return false if @nss_gid_offset.nil?
       return false if @auth_terminate_session_on_expiry.nil?
-      return false if @endpoint_flows.nil?
       return false if @system_config.nil?
       true
     end
@@ -320,16 +313,6 @@ module Authentik::Api
       end
 
       @auth_terminate_session_on_expiry = auth_terminate_session_on_expiry
-    end
-
-    # Custom attribute writer method with validation
-    # @param [Object] endpoint_flows Value to be assigned
-    def endpoint_flows=(endpoint_flows)
-      if endpoint_flows.nil?
-        fail ArgumentError, 'endpoint_flows cannot be nil'
-      end
-
-      @endpoint_flows = endpoint_flows
     end
 
     # Custom attribute writer method with validation
