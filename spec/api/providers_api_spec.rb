@@ -1361,6 +1361,18 @@ describe 'ProvidersApi' do
     end
   end
 
+  # unit tests for providers_scim_resource_types_retrieve
+  # Inspect the destination&#39;s advertised resource types without changing sync behavior.
+  # @param id A unique integer value identifying this SCIM Provider.
+  # @param [Hash] opts the optional parameters
+  # @option opts [Boolean] :refresh Bypass the cached discovery result.
+  # @return [SCIMResourceTypeDiscovery]
+  describe 'providers_scim_resource_types_retrieve test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for providers_scim_retrieve
   # SCIMProvider Viewset
   # @param id A unique integer value identifying this SCIM Provider.

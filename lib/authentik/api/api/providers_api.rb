@@ -7132,6 +7132,70 @@ module Authentik::Api
       return data, status_code, headers
     end
 
+    # Inspect the destination's advertised resource types without changing sync behavior.
+    # @param id [Integer] A unique integer value identifying this SCIM Provider.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :refresh Bypass the cached discovery result. (default to false)
+    # @return [SCIMResourceTypeDiscovery]
+    def providers_scim_resource_types_retrieve(id, opts = {})
+      data, _status_code, _headers = providers_scim_resource_types_retrieve_with_http_info(id, opts)
+      data
+    end
+
+    # Inspect the destination&#39;s advertised resource types without changing sync behavior.
+    # @param id [Integer] A unique integer value identifying this SCIM Provider.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :refresh Bypass the cached discovery result. (default to false)
+    # @return [Array<(SCIMResourceTypeDiscovery, Integer, Hash)>] SCIMResourceTypeDiscovery data, response status code and response headers
+    def providers_scim_resource_types_retrieve_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ProvidersApi.providers_scim_resource_types_retrieve ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ProvidersApi.providers_scim_resource_types_retrieve"
+      end
+      # resource path
+      local_var_path = '/providers/scim/{id}/resource_types/'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'refresh'] = opts[:'refresh'] if !opts[:'refresh'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SCIMResourceTypeDiscovery'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['authentik']
+
+      new_options = opts.merge(
+        :operation => :"ProvidersApi.providers_scim_resource_types_retrieve",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ProvidersApi#providers_scim_resource_types_retrieve\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # SCIMProvider Viewset
     # @param id [Integer] A unique integer value identifying this SCIM Provider.
     # @param [Hash] opts the optional parameters

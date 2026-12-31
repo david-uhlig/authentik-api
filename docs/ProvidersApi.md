@@ -109,6 +109,7 @@ All URIs are relative to */api/v3*
 | [**providers_scim_groups_used_by_list**](ProvidersApi.md#providers_scim_groups_used_by_list) | **GET** /providers/scim_groups/{id}/used_by/ |  |
 | [**providers_scim_list**](ProvidersApi.md#providers_scim_list) | **GET** /providers/scim/ |  |
 | [**providers_scim_partial_update**](ProvidersApi.md#providers_scim_partial_update) | **PATCH** /providers/scim/{id}/ |  |
+| [**providers_scim_resource_types_retrieve**](ProvidersApi.md#providers_scim_resource_types_retrieve) | **GET** /providers/scim/{id}/resource_types/ |  |
 | [**providers_scim_retrieve**](ProvidersApi.md#providers_scim_retrieve) | **GET** /providers/scim/{id}/ |  |
 | [**providers_scim_sync_object_create**](ProvidersApi.md#providers_scim_sync_object_create) | **POST** /providers/scim/{id}/sync/object/ |  |
 | [**providers_scim_sync_status_retrieve**](ProvidersApi.md#providers_scim_sync_status_retrieve) | **GET** /providers/scim/{id}/sync/status/ |  |
@@ -7780,6 +7781,79 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## providers_scim_resource_types_retrieve
+
+> <SCIMResourceTypeDiscovery> providers_scim_resource_types_retrieve(id, opts)
+
+
+
+Inspect the destination's advertised resource types without changing sync behavior.
+
+### Examples
+
+```ruby
+require 'time'
+require 'authentik-api'
+# setup authorization
+Authentik::Api.configure do |config|
+  # Configure Bearer authorization: authentik
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Authentik::Api::ProvidersApi.new
+id = 56 # Integer | A unique integer value identifying this SCIM Provider.
+opts = {
+  refresh: true # Boolean | Bypass the cached discovery result.
+}
+
+begin
+  
+  result = api_instance.providers_scim_resource_types_retrieve(id, opts)
+  p result
+rescue Authentik::Api::ApiError => e
+  puts "Error when calling ProvidersApi->providers_scim_resource_types_retrieve: #{e}"
+end
+```
+
+#### Using the providers_scim_resource_types_retrieve_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SCIMResourceTypeDiscovery>, Integer, Hash)> providers_scim_resource_types_retrieve_with_http_info(id, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.providers_scim_resource_types_retrieve_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SCIMResourceTypeDiscovery>
+rescue Authentik::Api::ApiError => e
+  puts "Error when calling ProvidersApi->providers_scim_resource_types_retrieve_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **Integer** | A unique integer value identifying this SCIM Provider. |  |
+| **refresh** | **Boolean** | Bypass the cached discovery result. | [optional][default to false] |
+
+### Return type
+
+[**SCIMResourceTypeDiscovery**](SCIMResourceTypeDiscovery.md)
+
+### Authorization
+
+[authentik](../README.md#authentik)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 

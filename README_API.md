@@ -795,6 +795,7 @@ Class | Method | HTTP request | Description
 *Authentik::Api::ProvidersApi* | [**providers_scim_groups_used_by_list**](docs/ProvidersApi.md#providers_scim_groups_used_by_list) | **GET** /providers/scim_groups/{id}/used_by/ | 
 *Authentik::Api::ProvidersApi* | [**providers_scim_list**](docs/ProvidersApi.md#providers_scim_list) | **GET** /providers/scim/ | 
 *Authentik::Api::ProvidersApi* | [**providers_scim_partial_update**](docs/ProvidersApi.md#providers_scim_partial_update) | **PATCH** /providers/scim/{id}/ | 
+*Authentik::Api::ProvidersApi* | [**providers_scim_resource_types_retrieve**](docs/ProvidersApi.md#providers_scim_resource_types_retrieve) | **GET** /providers/scim/{id}/resource_types/ | 
 *Authentik::Api::ProvidersApi* | [**providers_scim_retrieve**](docs/ProvidersApi.md#providers_scim_retrieve) | **GET** /providers/scim/{id}/ | 
 *Authentik::Api::ProvidersApi* | [**providers_scim_sync_object_create**](docs/ProvidersApi.md#providers_scim_sync_object_create) | **POST** /providers/scim/{id}/sync/object/ | 
 *Authentik::Api::ProvidersApi* | [**providers_scim_sync_status_retrieve**](docs/ProvidersApi.md#providers_scim_sync_status_retrieve) | **GET** /providers/scim/{id}/sync/status/ | 
@@ -2105,6 +2106,10 @@ Class | Method | HTTP request | Description
  - [Authentik::Api::SCIMProviderRequest](docs/SCIMProviderRequest.md)
  - [Authentik::Api::SCIMProviderUser](docs/SCIMProviderUser.md)
  - [Authentik::Api::SCIMProviderUserRequest](docs/SCIMProviderUserRequest.md)
+ - [Authentik::Api::SCIMResourceType](docs/SCIMResourceType.md)
+ - [Authentik::Api::SCIMResourceTypeDiscovery](docs/SCIMResourceTypeDiscovery.md)
+ - [Authentik::Api::SCIMResourceTypeDiscoveryStatusEnum](docs/SCIMResourceTypeDiscoveryStatusEnum.md)
+ - [Authentik::Api::SCIMResourceTypeExtension](docs/SCIMResourceTypeExtension.md)
  - [Authentik::Api::SCIMSource](docs/SCIMSource.md)
  - [Authentik::Api::SCIMSourceGroup](docs/SCIMSourceGroup.md)
  - [Authentik::Api::SCIMSourceGroupRequest](docs/SCIMSourceGroupRequest.md)
